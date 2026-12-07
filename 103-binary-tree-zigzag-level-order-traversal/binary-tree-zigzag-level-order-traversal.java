@@ -22,16 +22,17 @@ class Solution {
         if(root == null){return ans;}
 
         q.add(root);
-        int levelNo = 0;
-
+        boolean leftToRight = true;
         while(!q.isEmpty()){
             int size = q.size();
             List<Integer> level = new ArrayList<>();
-            levelNo++;
             for(int i = 0;i<size;i++){
                 TreeNode n = q.poll();
-                level.add(n.val);
-
+                if(leftToRight){
+                    level.addLast(n.val);
+                }else{
+                    level.addFirst(n.val);
+                }
                 if(n.left != null){
                     q.add(n.left);
                 }
@@ -39,10 +40,8 @@ class Solution {
                     q.add(n.right);
                 }
             }
-            if(levelNo % 2 == 0){
-                Collections.reverse(level);
-            }
             ans.add(level);
+            leftToRight = !leftToRight;
         }
         return ans;
     }
