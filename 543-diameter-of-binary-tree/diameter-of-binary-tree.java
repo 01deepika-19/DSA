@@ -12,20 +12,21 @@
  *         this.right = right;
  *     }
  * }
- */
+ *///int leftDiameter =int rightDiameter = Math.max(currDiameter,Math.max(leftDiameter,rightDiameter))
 class Solution {
+    int currDiameter = 0;
     public int diameterOfBinaryTree(TreeNode root) {
         if(root == null){return 0;}
 
         int lh = findH(root.left);
         int rh = findH(root.right);
 
-        int currDiameter = lh+rh;
+        currDiameter = Math.max(currDiameter,lh+rh);
 
-        int leftDiameter = diameterOfBinaryTree(root.left);
-        int rightDiameter = diameterOfBinaryTree(root.right);
+        diameterOfBinaryTree(root.left);
+        diameterOfBinaryTree(root.right);
 
-        return Math.max(currDiameter,Math.max(leftDiameter,rightDiameter));
+        return currDiameter ;
     }
 
     public int findH(TreeNode node){
